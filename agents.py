@@ -5,7 +5,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.rate_limiters import InMemoryRateLimiter
 from langchain_core.runnables import RunnableLambda
-from langchain_mistralai import ChatMistralAI
+from langchain_groq import ChatGroq
 from langchain.agents import create_agent
 
 from tools import web_search, scrape_url
@@ -13,10 +13,10 @@ from tools import web_search, scrape_url
 load_dotenv()
 
 try:
-    mistral_key = st.secrets.get("MISTRAL_API_KEY")
+    groq_key = st.secrets.get("GROQ_API_KEY")
 except Exception:
-    mistral_key = None
-mistral_key = mistral_key or os.getenv("MISTRAL_API_KEY")
+    groq_key = None
+groq_key = groq_key or os.getenv("GROQ_API_KEY")
 
 rate_limiter = InMemoryRateLimiter(
     requests_per_second=0.2,
@@ -24,9 +24,9 @@ rate_limiter = InMemoryRateLimiter(
     max_bucket_size=1,
 )
 
-llm = ChatMistralAI(
-    model="open-mistral-7b",
-    api_key=mistral_key,
+llm = ChatGroq(
+    model="llama-3.3-70b-versatile",
+    api_key=groq_key,
     max_retries=5,
     rate_limiter=rate_limiter,
 )
