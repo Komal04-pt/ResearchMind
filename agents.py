@@ -25,7 +25,7 @@ rate_limiter = InMemoryRateLimiter(
 )
 
 llm = ChatGroq(
-    model="openai/gpt-oss-120b",
+   llama-3.1-8b-instant,
     api_key=groq_key,
     max_retries=5,
     rate_limiter=rate_limiter,
