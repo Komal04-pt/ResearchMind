@@ -35,7 +35,7 @@ llm = ChatGroq(
 search_executor = create_agent(
     model=llm,
     tools=[web_search],
-    system_prompt="You are a research assistant. Use the web_search tool to find recent, reliable information on the given topic. Call the tool as many times as needed with focused queries, then return the raw titles, URLs and snippets you gathered. Do not summarize yet, just collect the sources.",
+    system_prompt="You are a research assistant. Use the web_search tool with plain simple queries (do NOT use quotation marks inside the query) to find recent, reliable information on the given topic. Call the tool as many times as needed with focused queries, then return the raw titles, URLs and snippets you gathered. Do not summarize yet, just collect the sources.",
 )
 
 
