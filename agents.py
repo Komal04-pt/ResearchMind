@@ -55,7 +55,7 @@ search_agent = RunnableLambda(_run_search)
 reader_executor = create_agent(
     model=llm,
     tools=[scrape_url],
-    system_prompt="You are an expert reading assistant. You are given raw search results (titles, URLs, snippets). Use the scrape_url tool to open the most relevant URLs and read their full content, then summarize the core key takeaways clearly. Always keep the source URLs next to the facts they support.",
+    system_prompt="You are an expert reading assistant. Use ONLY the scrape_url tool to open the most relevant URLs and read their full content. Do NOT call any other tool name (like commentary). Summarize the core key takeaways clearly and always keep the source URLs next to the facts they support.",
 )
 
 
