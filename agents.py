@@ -19,15 +19,15 @@ except Exception:
 groq_key = groq_key or os.getenv("GROQ_API_KEY")
 
 rate_limiter = InMemoryRateLimiter(
-    requests_per_second=2,
+    requests_per_second=0.2,
     check_every_n_seconds=0.1,
-    max_bucket_size=2,
+    max_bucket_size=1,
 )
 
 llm = ChatGroq(
-    model="llama-3.1-8b-instant",
+    model="openai/gpt-oss-120b",
     api_key=groq_key,
-    max_retries=2,
+    max_retries=5,
     rate_limiter=rate_limiter,
 )
 
@@ -35,7 +35,7 @@ llm = ChatGroq(
 search_executor = create_agent(
     model=llm,
     tools=[web_search],
-    system_prompt="You are a research assistant. Use the web_search tool 1 or 2 times with focused queries to find recent, reliable information on the given topic. Return the raw titles, URLs and snippets you gathered. Do not summarize yet, just collect the sources.",
+    system_prompt="You are a research assistant. Use the web_search tool to find recent, reliable information on the given topic. Call the tool as many times as needed with focused queries, then return the raw titles, URLs and snippets you gathered. Do not summarize yet, just collect the sources.",
 )
 
 
